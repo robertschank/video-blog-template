@@ -1,2 +1,101 @@
-# video-blog-template
-Free website template for a video blog with a tips/donations.
+# Video blog template
+
+A free website template for a video blog you own. Your videos, your email list and your support links live on a site you control, hosted for free on GitHub Pages. No platform in the middle.
+
+- Video cards from YouTube or Vimeo, with a tag filter, pinned posts and newest/oldest sorting
+- A "Rough cuts" tag for low-effort posts that stay off the main page
+- An email list box that works with any email service
+- A tip button and optional monthly support tiers, using any payment link
+- RSS feed, light and dark mode, no analytics scripts
+
+Videos and thumbnails still load from YouTube or Vimeo. This template does not host video files.
+
+## Set up (about 15 minutes)
+
+1. Click **Use this template**, then **Create a new repository**. Make it **public**. Name it `yourusername.github.io` for the simplest setup.
+2. In the new repository, go to **Settings > Pages**. Under Build and deployment, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save. Your site appears at `https://yourusername.github.io` in a minute or two.
+3. Open `_config.yml` (click the file, then the pencil icon). Change the site name, your name, your tagline and `url`. Commit.
+4. Open `about.md` and write your own text.
+5. Delete the sample files in the `_posts` folder and add your own (next section).
+
+If your repository is named something other than `yourusername.github.io`, set `baseurl` in `_config.yml` to `"/repository-name"`.
+
+## Add a video
+
+Every video is one text file in the `_posts` folder. In GitHub: open `_posts`, click **Add file > Create new file**, name it `YYYY-MM-DD-your-title.md`, paste this and edit it, then click **Commit changes**. The site updates in about a minute.
+
+```markdown
+---
+title: Making a cedar bench
+youtube_id: dQw4w9WgXcQ
+tags: [woodworking, joinery]
+description: Start to finish, hand tools only.
+---
+
+Notes, links and anything written goes here.
+```
+
+| Field | What it does |
+| --- | --- |
+| `title` | Shown on the card and the video page |
+| `youtube_id` | The part after `v=` in a YouTube link. The thumbnail is picked up automatically |
+| `vimeo_id` | The number in a Vimeo link. Vimeo posts also need a `thumbnail` |
+| `thumbnail` | Optional for YouTube. Use a full link or a file in the `assets` folder, for example `/assets/bench.jpg` |
+| `tags` | Used for the filter. For a tag with a space, write `["natural building"]` |
+| `pinned: true` | Keeps the post first on the main page |
+| `description` | Used for search results and link previews |
+
+The date comes from the filename. A post dated in the future does not appear until that day.
+
+## Rough cuts
+
+Give a post the tag `rough-cuts` and it stays off the main page. It only appears when a visitor picks **Rough cuts** in the tag row. It is meant to lower the bar for posting unpolished work.
+
+**Rough cuts are public.** Anyone can open them, they appear in the RSS feed, and the post file is visible in your public repository. Everything on a site like this is public. Do not use it for anything private. You can rename the tag or its label in `_config.yml`.
+
+## Email list
+
+1. Pick an email service that gives you an embeddable signup form. Before you commit to one, check its free subscriber limit and confirm it lets you export your subscribers as a CSV file.
+2. Copy the form's `action` address from its embed code into `email_list.form_action` in `_config.yml`. If the embed code has an email field with a different name, set `field_name`. If it has hidden fields, add them under `hidden_fields`.
+3. Leave `form_action` blank and the box disappears.
+
+**Own your list.** Export your subscribers on a schedule, for example once a month, and keep the file somewhere you control. If you ever switch services, import that file into the new one and change the one line in `_config.yml`.
+
+The RSS feed at `/feed.xml` lists new posts. Some email services can send an email each time a feed gets a new post.
+
+## Tips and support
+
+- **Tip button:** paste any payment or donation link into `support.tip_link`. A Stripe Payment Link, Ko-fi, Liberapay or PayPal link all work. Blank hides the button.
+- **Monthly tiers:** edit `_data/tiers.yml`. Each entry becomes a card on the Support page, and a Support link appears in the menu. To remove the tiers, delete the entries and keep the comment lines.
+- **Managing a subscription:** if you use Stripe, turn on its customer portal and paste the link into `support.manage_link`.
+
+The site only links out to payment pages. It does not know who has paid, so it cannot lock any content. Deliver perks outside the site, for example with an email to your supporters.
+
+**Never put a secret key in this repository.** Anything starting with `sk_` or `rk_` is secret, and the repository is public. Payment links do not need keys.
+
+## Costs
+
+GitHub Pages is free for public repositories. A custom domain costs about $10 to $15 a year. Without one, your site lives at `yourusername.github.io`. Payment services charge their own processing fees, and email services are usually free only up to a subscriber limit.
+
+## Moving your site
+
+Your content is plain text files and video IDs, so it moves anywhere that runs Jekyll or any static site host. Your videos stay on YouTube or Vimeo. Your email list lives in your email service until you export it.
+
+## Change the look
+
+Colors are at the top of `assets/css/style.css`. Change `--accent` to change the buttons and selected tags.
+
+## Preview on your computer (optional)
+
+You do not need this to publish. To preview changes locally, install Ruby, then run:
+
+```
+bundle install
+bundle exec jekyll serve
+```
+
+Open `http://localhost:4000`.
+
+## License
+
+MIT. See `LICENSE`. The license covers this template's code. Your videos, writing and images stay yours.

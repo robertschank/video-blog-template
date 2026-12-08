@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{%- assign rough = site.rough_cuts.tag | default: "rough-cuts" -%}
+<article class="post">
+  <h2 class="title">{{ page.title }}</h2>
+  <p class="meta post-meta">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+    {%- for t in page.tags %}
+    <a class="tag-link" href="{{ '/' | relative_url }}#{{ t | uri_escape }}">{{ t }}</a>
+    {%- endfor %}
+  </p>
+
+  {% include video-embed.html post=page %}
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  {%- assign main_tag = "" -%}
+  {%- for t in page.tags -%}
+    {%- if t != rough and main_tag == "" -%}{%- assign main_tag = t -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if main_tag != "" -%}
+    {%- assign related = site.tags[main_tag] | where_exp: "p", "p.url != page.url" -%}
+    {%- if related.size > 0 %}
+  <section class="more">
+    <h3>More: {{ main_tag }}</h3>
+    <ul>
+      {%- for p in related limit: 8 -%}
+        {%- unless p.tags contains rough %}
+      <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="meta">{{ p.date | date: "%b %-d, %Y" }}</span></li>
+        {%- endunless -%}
+      {%- endfor %}
+    </ul>
+  </section>
+    {%- endif -%}
+  {%- endif %}
+</article>

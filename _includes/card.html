@@ -1,0 +1,12 @@
+{%- assign is_rough = false -%}
+{%- if include.post.tags contains include.rough -%}{%- assign is_rough = true -%}{%- endif -%}
+{%- capture thumb %}{% include thumb.html post=include.post %}{% endcapture -%}
+{%- assign thumb = thumb | strip -%}
+{%- assign hue = include.post.title | size | times: 47 | modulo: 360 -%}
+<a class="card" href="{{ include.post.url | relative_url }}" data-date="{{ include.post.date | date: '%Y-%m-%d' }}" data-tags="{{ include.post.tags | jsonify | escape }}"{% if include.post.pinned %} data-pinned="true"{% endif %}{% if is_rough %} hidden{% endif %}>
+  <div class="thumb" style="--h:{{ hue }}">{% if thumb != "" %}<img src="{{ thumb }}" alt="" loading="lazy">{% endif %}</div>
+  <div class="info">
+    <h3>{{ include.post.title }}</h3>
+    <div class="meta">{% if include.post.pinned %}<span class="pin">Pinned</span>{% endif %}<time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%b %-d, %Y" }}</time>{% if include.post.tags.size > 0 %}<span class="meta-tags">, {{ include.post.tags | join: ", " }}</span>{% endif %}</div>
+  </div>
+</a>

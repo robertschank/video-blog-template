@@ -1,0 +1,24 @@
+{%- assign p = include.post -%}
+{%- capture thumb %}{% include thumb.html post=p %}{% endcapture -%}
+{%- assign thumb = thumb | strip -%}
+{%- assign embed = "" -%}
+{%- if p.youtube_id -%}
+  {%- assign embed = "https://www.youtube-nocookie.com/embed/" | append: p.youtube_id | append: "?autoplay=1&rel=0" -%}
+  {%- assign watch = "https://www.youtube.com/watch?v=" | append: p.youtube_id -%}
+{%- elsif p.vimeo_id -%}
+  {%- assign embed = "https://player.vimeo.com/video/" | append: p.vimeo_id | append: "?autoplay=1" -%}
+  {%- assign watch = "https://vimeo.com/" | append: p.vimeo_id -%}
+{%- endif -%}
+{%- if embed != "" -%}
+<div class="player" data-embed="{{ embed | escape }}" data-title="{{ p.title | escape }}">
+  <a class="player-link" href="{{ watch }}">
+    {% if thumb != "" %}<img src="{{ thumb }}" alt="">{% endif %}
+    <span class="player-play" aria-hidden="true"></span>
+    <span class="sr-only">Play video: {{ p.title }}</span>
+  </a>
+</div>
+{%- else -%}
+<div class="player empty">
+  <p>No video set. Add <code>youtube_id</code> or <code>vimeo_id</code> to this post's front matter.</p>
+</div>
+{%- endif -%}
