@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{%- assign rough = site.rough_cuts.tag | default: "rough-cuts" -%}
+{%- assign rough_label = site.rough_cuts.label | default: "Rough cuts" -%}
+{%- assign rough_note = site.rough_cuts.note | default: "Everything here is public. These videos just stay off the main page." -%}
+
+<h2 class="title">{{ page.title | default: "Videos" }}</h2>
+
+{% if site.posts.size == 0 %}
+<p class="empty">No videos yet. Add a file to the _posts folder to publish your first one.</p>
+{% else %}
+<div data-videos data-rough-tag="{{ rough | escape }}" data-rough-label="{{ rough_label | escape }}">
+  <div class="tags" id="tags" role="group" aria-label="Filter by tag" hidden></div>
+  <div class="toolbar" id="toolbar" hidden>
+    <p class="head" id="head"></p>
+    <select id="sort" aria-label="Sort videos">
+      <option value="newest">Newest first</option>
+      <option value="oldest">Oldest first</option>
+    </select>
+  </div>
+  <p class="note" id="note" hidden>{{ rough_note }}</p>
+  <div class="grid" id="grid">
+    {%- for post in site.posts %}
+    {% include card.html post=post rough=rough %}
+    {%- endfor %}
+  </div>
+  <p class="empty" id="empty" hidden>No videos with this tag yet.</p>
+</div>
+{% endif %}

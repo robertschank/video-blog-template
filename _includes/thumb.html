@@ -1,0 +1,18 @@
+{%- comment -%}
+  Prints the thumbnail address for a post, or nothing if there is none.
+  Uses `thumbnail` if set, otherwise YouTube's own thumbnail for youtube_id.
+  Vimeo posts need a `thumbnail` in their front matter.
+  Pass absolute=true for a full address (used for link previews).
+{%- endcomment -%}
+{%- assign p = include.post -%}
+{%- assign t = "" -%}
+{%- if p.thumbnail -%}
+  {%- assign t = p.thumbnail -%}
+{%- elsif p.youtube_id -%}
+  {%- assign t = "https://i.ytimg.com/vi/" | append: p.youtube_id | append: "/hqdefault.jpg" -%}
+{%- endif -%}
+{%- if t == "" -%}
+{%- elsif t contains "://" -%}{{ t }}
+{%- elsif include.absolute -%}{{ t | absolute_url }}
+{%- else -%}{{ t | relative_url }}
+{%- endif -%}

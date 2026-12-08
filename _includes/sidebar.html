@@ -1,0 +1,42 @@
+{%- assign photo = site.author.photo -%}
+{%- assign tiers = site.data.tiers -%}
+<aside>
+  <div class="profile">
+    <a class="avatar" href="{{ '/about/' | relative_url }}" aria-label="About {{ site.author.name | escape }}">
+      {%- if photo.size > 0 -%}
+        {%- if photo contains "://" -%}<img src="{{ photo }}" alt="">{%- else -%}<img src="{{ photo | relative_url }}" alt="">{%- endif -%}
+      {%- endif -%}
+    </a>
+    <div>
+      <h1><a href="{{ '/about/' | relative_url }}">{{ site.author.name }}</a></h1>
+      {%- if site.author.tagline.size > 0 %}
+      <p>{{ site.author.tagline }}</p>
+      {%- endif %}
+    </div>
+  </div>
+
+  <nav aria-label="Pages">
+    {%- for item in site.nav %}
+    <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    {%- endfor %}
+    {%- if tiers.size > 0 %}
+    <a href="{{ '/support/' | relative_url }}"{% if page.url == '/support/' %} aria-current="page"{% endif %}>Support</a>
+    {%- endif %}
+  </nav>
+
+  {% include email-list.html %}
+
+  {%- if site.support.tip_link.size > 0 or tiers.size > 0 %}
+  <div class="box" id="support">
+    <h2>Support</h2>
+    {%- if site.support.tip_link.size > 0 %}
+    <a class="btn" href="{{ site.support.tip_link }}" rel="noopener">{{ site.support.tip_label | default: "Leave a tip" }}</a>
+    {%- endif %}
+    {%- if tiers.size > 0 %}
+    <p class="small"><a href="{{ '/support/' | relative_url }}">Monthly support options</a></p>
+    {%- endif %}
+  </div>
+  {%- endif %}
+
+  <p class="rss"><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p>
+</aside>

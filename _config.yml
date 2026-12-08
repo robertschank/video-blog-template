@@ -1,0 +1,67 @@
+# Edit this file first. Leave a value blank ("") to hide that feature.
+
+title: Your Site Name
+description: One line about what you make.
+
+# Your site's address.
+# If your repository is named yourname.github.io, leave baseurl blank.
+# For any other repository name, set baseurl to "/repository-name".
+url: https://yourname.github.io
+baseurl: ""
+
+author:
+  name: Your Name
+  tagline: A sentence about what you make.
+  photo: ""            # for example /assets/profile.jpg (upload the image into the assets folder)
+
+# Sidebar menu. A Support link is added automatically when _data/tiers.yml has tiers.
+nav:
+  - title: Videos
+    url: /
+  - title: About
+    url: /about/
+
+# Tips. Any link works: a Stripe Payment Link, Ko-fi, Liberapay, PayPal and so on.
+support:
+  tip_link: ""
+  tip_label: Leave a tip
+  manage_link: ""      # optional, for example your Stripe customer portal link
+
+# Email list. Paste the form address from your email service's embed form.
+email_list:
+  form_action: ""
+  field_name: email    # the name of the email field in your service's embed code
+  hidden_fields: {}    # extra hidden fields from the embed code, for example {embed: "1"}
+  heading: Email list
+  button_label: Subscribe
+
+# Posts with this tag stay off the main page. They are still public.
+rough_cuts:
+  tag: rough-cuts
+  label: Rough cuts
+  note: Everything here is public. These videos just stay off the main page.
+
+# ---- Nothing below needs changing ----
+permalink: /videos/:title/
+
+plugins:
+  - jekyll-feed
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor

@@ -1,0 +1,18 @@
+# Monthly support options. Each one becomes a card on the Support page.
+#
+# link: paste a payment link (for example a Stripe Payment Link). A card with no link has no button.
+# To remove this section entirely, delete the entries below and leave only these comment lines.
+
+- name: Supporter
+  price: $5 / month
+  perks:
+    - A monthly update email
+    - Your name in the credits
+  link: ""
+
+- name: Patron
+  price: $15 / month
+  perks:
+    - Everything above
+    - Vote on the next project
+  link: ""

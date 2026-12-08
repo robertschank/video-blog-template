@@ -1,0 +1,27 @@
+{%- assign tiers = site.data.tiers -%}
+{%- if site.support.tip_link.size > 0 %}
+<p><a class="btn inline" href="{{ site.support.tip_link }}" rel="noopener">{{ site.support.tip_label | default: "Leave a tip" }}</a></p>
+{%- endif %}
+{%- if tiers.size > 0 %}
+<div class="tiers">
+  {%- for tier in tiers %}
+  <section class="tier">
+    <h3>{{ tier.name }}</h3>
+    <p class="price">{{ tier.price }}</p>
+    {%- if tier.perks.size > 0 %}
+    <ul>
+      {%- for perk in tier.perks %}
+      <li>{{ perk }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if tier.link.size > 0 %}
+    <a class="btn" href="{{ tier.link }}" rel="noopener">{{ tier.button | default: "Join" }}</a>
+    {%- endif %}
+  </section>
+  {%- endfor %}
+</div>
+{%- endif %}
+{%- if site.support.manage_link.size > 0 %}
+<p class="small"><a href="{{ site.support.manage_link }}" rel="noopener">Manage or cancel a subscription</a></p>
+{%- endif %}

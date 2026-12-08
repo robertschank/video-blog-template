@@ -1,0 +1,14 @@
+{%- assign el = site.email_list -%}
+{%- if el.form_action.size > 0 -%}
+<div class="box" id="email-list">
+  <h2>{{ el.heading | default: "Email list" }}</h2>
+  <form action="{{ el.form_action }}" method="post" target="_blank" rel="noopener">
+    {%- for field in el.hidden_fields %}
+    <input type="hidden" name="{{ field[0] }}" value="{{ field[1] }}">
+    {%- endfor %}
+    <label class="sr-only" for="email-input">Email address</label>
+    <input id="email-input" type="email" name="{{ el.field_name | default: 'email' }}" placeholder="you@example.com" autocomplete="email" required>
+    <button class="btn" type="submit">{{ el.button_label | default: "Subscribe" }}</button>
+  </form>
+</div>
+{%- endif -%}

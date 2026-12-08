@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- assign page_description = page.description | default: site.description -%}
+<title>{% if page.title and page.url != "/" %}{{ page.title | escape }} | {{ site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
+<meta name="description" content="{{ page_description | strip_html | normalize_whitespace | escape }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{{ page_description | strip_html | normalize_whitespace | escape }}">
+<meta property="og:type" content="{% if page.layout == 'post' %}video.other{% else %}website{% endif %}">
+{%- capture og_image %}{% include thumb.html post=page absolute=true %}{% endcapture -%}
+{%- assign og_image = og_image | strip -%}
+{%- if og_image != "" %}
+<meta property="og:image" content="{{ og_image }}">
+{%- endif %}
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+{% feed_meta %}
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</head>
+<body>
+<div class="layout">
+  {% include sidebar.html %}
+  <main>
+    {{ content }}
+  </main>
+</div>
+</body>
+</html>
