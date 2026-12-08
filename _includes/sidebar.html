@@ -3,13 +3,13 @@
 <aside>
   <div class="profile">
     <a class="avatar" href="{{ '/about/' | relative_url }}" aria-label="About {{ site.author.name | escape }}">
-      {%- if photo != blank -%}
+      {%- if photo.size > 0 -%}
         {%- if photo contains "://" -%}<img src="{{ photo }}" alt="">{%- else -%}<img src="{{ photo | relative_url }}" alt="">{%- endif -%}
       {%- endif -%}
     </a>
     <div>
       <h1><a href="{{ '/about/' | relative_url }}">{{ site.author.name }}</a></h1>
-      {%- if site.author.tagline != blank %}
+      {%- if site.author.tagline.size > 0 %}
       <p>{{ site.author.tagline }}</p>
       {%- endif %}
     </div>
@@ -26,10 +26,10 @@
 
   {% include email-list.html %}
 
-  {%- if site.support.tip_link != blank or tiers.size > 0 %}
+  {%- if site.support.tip_link.size > 0 or tiers.size > 0 %}
   <div class="box" id="support">
     <h2>Support</h2>
-    {%- if site.support.tip_link != blank %}
+    {%- if site.support.tip_link.size > 0 %}
     <a class="btn" href="{{ site.support.tip_link }}" rel="noopener">{{ site.support.tip_label | default: "Leave a tip" }}</a>
     {%- endif %}
     {%- if tiers.size > 0 %}

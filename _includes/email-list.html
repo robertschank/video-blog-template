@@ -1,5 +1,5 @@
 {%- assign el = site.email_list -%}
-{%- if el.form_action != blank -%}
+{%- if el.form_action.size > 0 -%}
 <div class="box" id="email-list">
   <h2>{{ el.heading | default: "Email list" }}</h2>
   <form action="{{ el.form_action }}" method="post" target="_blank" rel="noopener">
