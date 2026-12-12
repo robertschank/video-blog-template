@@ -1,0 +1,18 @@
+{%- comment -%}
+  The tip button. Shows the Ko-fi button if support.kofi.page is set, otherwise a plain
+  link to support.tip_link. For Ko-fi, a normal link is printed first and assets/js/site.js
+  swaps in Ko-fi's own button once Ko-fi's script loads. If the script is blocked, the link stays.
+  Pass inline=true on the Support page.
+{%- endcomment -%}
+{%- assign k = site.support.kofi -%}
+{%- if k.page.size > 0 -%}
+<div class="tip{% if include.inline %} tip-page{% endif %}">
+  <div class="kofi" data-page="{{ k.page | escape }}" data-text="{{ k.text | default: 'Support me on Ko-fi' | escape }}" data-color="{{ k.color | default: '#29abe0' | escape }}">
+    <a class="btn{% if include.inline %} inline{% endif %}" href="https://ko-fi.com/{{ k.page | uri_escape }}" rel="noopener">{{ k.text | default: "Support me on Ko-fi" }}</a>
+  </div>
+</div>
+{%- elsif site.support.tip_link.size > 0 -%}
+<div class="tip{% if include.inline %} tip-page{% endif %}">
+  <a class="btn{% if include.inline %} inline{% endif %}" href="{{ site.support.tip_link }}" rel="noopener">{{ site.support.tip_label | default: "Leave a tip" }}</a>
+</div>
+{%- endif -%}

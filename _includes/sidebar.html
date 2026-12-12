@@ -26,12 +26,10 @@
 
   {% include email-list.html %}
 
-  {%- if site.support.tip_link.size > 0 or tiers.size > 0 %}
+  {%- if site.support.kofi.page.size > 0 or site.support.tip_link.size > 0 or tiers.size > 0 %}
   <div class="box" id="support">
     <h2>Support</h2>
-    {%- if site.support.tip_link.size > 0 %}
-    <a class="btn" href="{{ site.support.tip_link }}" rel="noopener">{{ site.support.tip_label | default: "Leave a tip" }}</a>
-    {%- endif %}
+    {% include tip-button.html %}
     {%- if tiers.size > 0 %}
     <p class="small"><a href="{{ '/support/' | relative_url }}">Monthly support options</a></p>
     {%- endif %}

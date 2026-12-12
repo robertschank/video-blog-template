@@ -122,4 +122,25 @@
     box.innerHTML = "";
     box.appendChild(frame);
   });
+
+  /* ---------- Ko-fi button: swap in Ko-fi's own button once their script loads ---------- */
+  var kofis = document.querySelectorAll(".kofi");
+  if (kofis.length) {
+    var script = document.createElement("script");
+    script.src = "https://ko-fi.com/widgets/widget_2.js";
+    script.async = true;
+    script.onload = function () {
+      try {
+        var first = kofis[0];
+        window.kofiwidget2.init(
+          first.getAttribute("data-text"),
+          first.getAttribute("data-color"),
+          first.getAttribute("data-page")
+        );
+        var html = window.kofiwidget2.getHTML();
+        [].forEach.call(kofis, function (el) { el.innerHTML = html; });
+      } catch (e) { /* keep the plain link */ }
+    };
+    document.head.appendChild(script);
+  }
 })();

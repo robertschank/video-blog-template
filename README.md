@@ -6,7 +6,7 @@ A free website template for a video blog you own. Your videos, your email list a
 - A "Rough cuts" tag for low-effort posts that stay off the main page
 - An email list box that works with any email service
 - A tip button and optional monthly support tiers, using any payment link
-- RSS feed, light and dark mode, no analytics scripts
+- RSS feed, light and dark mode that follows the visitor's device, no analytics scripts
 
 Videos and thumbnails still load from YouTube or Vimeo. This template does not host video files.
 
@@ -18,7 +18,14 @@ Videos and thumbnails still load from YouTube or Vimeo. This template does not h
 4. Open `about.md` and write your own text.
 5. Delete the sample files in the `_posts` folder and add your own (next section).
 
-If your repository is named something other than `yourusername.github.io`, set `baseurl` in `_config.yml` to `"/repository-name"`.
+**If your repository is not named `yourusername.github.io`**, your site lives at a path, so set both of these in `_config.yml` or the menu links and styling will break:
+
+```yaml
+url: "https://yourusername.github.io"
+baseurl: "/repository-name"
+```
+
+If your GitHub account's main site already uses a custom domain, every other site you publish appears under that domain, so use it for `url`. For example `url: "https://example.com"` and `baseurl: "/repository-name"` gives `https://example.com/repository-name/`.
 
 ## Add a video
 
@@ -66,12 +73,23 @@ The RSS feed at `/feed.xml` lists new posts. Some email services can send an ema
 ## Tips and support
 
 - **Tip button:** paste any payment or donation link into `support.tip_link`. A Stripe Payment Link, Ko-fi, Liberapay or PayPal link all work. Blank hides the button.
+- **Ko-fi button:** fill in `support.kofi.page` with your Ko-fi page name (the part after `ko-fi.com/`). The sidebar and Support page then show Ko-fi's own button with their logo, and it replaces the plain tip button. You choose the button text and color with `support.kofi.text` and `support.kofi.color`. The button loads a script from ko-fi.com. If that script is blocked, visitors see a plain link to your Ko-fi page instead. If the button does not appear, use the page code from the snippet on Ko-fi's widgets page.
 - **Monthly tiers:** edit `_data/tiers.yml`. Each entry becomes a card on the Support page, and a Support link appears in the menu. To remove the tiers, delete the entries and keep the comment lines.
 - **Managing a subscription:** if you use Stripe, turn on its customer portal and paste the link into `support.manage_link`.
 
 The site only links out to payment pages. It does not know who has paid, so it cannot lock any content. Deliver perks outside the site, for example with an email to your supporters.
 
 **Never put a secret key in this repository.** Anything starting with `sk_` or `rk_` is secret, and the repository is public. Payment links do not need keys.
+
+## Optional extras
+
+These are in the `look` section at the bottom of `_config.yml`. You can skip all of them.
+
+| Setting | Choices |
+| --- | --- |
+| `font` | `helvetica` (default), `serif` or `system` |
+| `accent_color` | A color such as `"#2f5d50"`. Pick a dark one so the white button text stays readable. Blank keeps the default |
+| `dark_mode` | `auto` follows the visitor's device (default), `light` or `dark` |
 
 ## Costs
 
@@ -83,7 +101,7 @@ Your content is plain text files and video IDs, so it moves anywhere that runs J
 
 ## Change the look
 
-Colors are at the top of `assets/css/style.css`. Change `--accent` to change the buttons and selected tags.
+Font, accent color and dark mode are settings in `_config.yml` (see Optional extras). For anything else, the styles are in `assets/css/style.css`.
 
 ## Preview on your computer (optional)
 
