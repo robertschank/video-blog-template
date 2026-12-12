@@ -41,6 +41,14 @@ rough_cuts:
   label: Rough cuts
   note: Everything here is public. These videos just stay off the main page.
 
+
+# ---- Optional extras. Skip these; the defaults are fine. ----
+look:
+  font: helvetica        # helvetica, serif or system
+  accent_color: "#2f5d50"
+  dark_mode: auto        # auto follows the visitor's device; or light, or dark
+
+
 # ---- Nothing below needs changing ----
 permalink: /videos/:title/
 
