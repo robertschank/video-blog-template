@@ -41,6 +41,7 @@ email_list:
   hidden_fields: {}    # extra hidden fields from the embed code, for example {embed: "1"}
   heading: Email list
   button_label: Subscribe
+  thanks_message: Thanks! Check your inbox for a confirmation email.   # shown on the page after someone subscribes
 
 # Posts with this tag stay off the main page. They are still public.
 rough_cuts:

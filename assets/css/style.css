@@ -110,3 +110,4 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
   .grid{grid-template-columns:1fr}
   .grid.list .card{grid-template-columns:120px 1fr}
 }
+.email-thanks{margin:0;font-size:.9rem;line-height:1.4}
