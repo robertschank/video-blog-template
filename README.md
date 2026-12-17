@@ -18,15 +18,6 @@ Videos and thumbnails still load from YouTube or Vimeo. This template does not h
 4. Open `about.md` and write your own text.
 5. Delete the sample files in the `_posts` folder and add your own (next section).
 
-**If your repository is not named `yourusername.github.io`**, your site lives at a path, so set both of these in `_config.yml` or the menu links and styling will break:
-
-```yaml
-url: "https://yourusername.github.io"
-baseurl: "/repository-name"
-```
-
-If your GitHub account's main site already uses a custom domain, every other site you publish appears under that domain, so use it for `url`. For example `url: "https://example.com"` and `baseurl: "/repository-name"` gives `https://example.com/repository-name/`.
-
 ## Add a video
 
 Every video is one text file in the `_posts` folder. In GitHub: open `_posts`, click **Add file > Create new file**, name it `YYYY-MM-DD-your-title.md`, paste this and edit it, then click **Commit changes**. The site updates in about a minute.
