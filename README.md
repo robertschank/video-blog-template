@@ -66,6 +66,23 @@ Give a post the tag `rough-cuts` and it stays off the main page. It only appears
 2. Copy the form's `action` address from its embed code into `email_list.form_action` in `_config.yml`. If the embed code has an email field with a different name, set `field_name`. If it has hidden fields, add them under `hidden_fields`.
 3. Leave `form_action` blank and the box disappears.
 
+When someone subscribes, the site sends the signup in the background and shows a thank-you message on the page. Change the message with `email_list.thanks_message`. The page cannot read the service's reply, so it cannot tell a rejected signup from an accepted one. Test with your own address after you set it up.
+
+**Example: MailerLite** (free for a small list, check their pricing page for the current limit). In MailerLite, create an embedded form, open its Overview page and use the **HTML code** tab. Copy the form's `action` address, then set:
+
+```yaml
+email_list:
+  form_action: "https://assets.mailerlite.com/jsonp/ACCOUNT/forms/FORMID/subscribe"
+  field_name: "fields[email]"
+  hidden_fields: {ml-submit: "1", anticsrf: "true"}
+```
+
+- **Turn off reCAPTCHA** in the form's settings. This site's plain form cannot show it, so signups would fail while it is on.
+- **Turn on double opt-in** for the account and for the form, so each subscriber confirms by email. New signups then show as "Unconfirmed" until they click the link. This keeps spam and typos out of your list.
+- Delete your own test signups before you launch. They count toward the free limit.
+
+Other services work the same way. Google Forms (saving to a Google Sheet) and Buttondown also give you a form address and a field name.
+
 **Own your list.** Export your subscribers on a schedule, for example once a month, and keep the file somewhere you control. If you ever switch services, import that file into the new one and change the one line in `_config.yml`.
 
 The RSS feed at `/feed.xml` lists new posts. Some email services can send an email each time a feed gets a new post.
@@ -90,6 +107,17 @@ These are in the `look` section at the bottom of `_config.yml`. You can skip all
 | `font` | `helvetica` (default), `serif` or `system` |
 | `accent_color` | A color such as `"#2f5d50"`. Pick a dark one so the white button text stays readable. Blank keeps the default |
 | `dark_mode` | `auto` follows the visitor's device (default), `light` or `dark` |
+
+## Use your own domain, or run more than one site
+
+Each site lives in its own repository, made with **Use this template**. Each repository can have its own address, so one GitHub account can run several sites.
+
+1. In the repository, go to **Settings → Pages**, type your domain under **Custom domain** and save.
+2. At your domain registrar, add DNS records. For a bare domain like `example.com`, add four `A` records pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`. For `www.example.com`, add a `CNAME` record pointing to `yourusername.github.io`. Changes can take up to a day. GitHub's page on custom domains has the current details.
+3. In `_config.yml`, set `url` to your domain (for example `"https://example.com"`) and leave `baseurl` blank.
+4. When the check passes, turn on **Enforce HTTPS** in Pages settings.
+
+Add the domain in GitHub before you change DNS. Without a custom domain, a repository named something other than `yourusername.github.io` is served under a folder, so set `baseurl: "/repository-name"` and `url` to `https://yourusername.github.io`. If you already have a custom domain on your main `yourusername.github.io` site, your other sites appear under that domain unless they have a domain of their own.
 
 ## Costs
 
