@@ -123,6 +123,31 @@
     box.appendChild(frame);
   });
 
+  /* ---------- Email list: send the signup in the background and thank the visitor on the page ---------- */
+  var elForm = document.querySelector("#email-list form");
+  if (elForm && window.fetch && window.URLSearchParams && window.FormData) {
+    elForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var btn = elForm.querySelector("button");
+      if (btn) btn.disabled = true;
+      fetch(elForm.action, {
+        method: "POST",
+        mode: "no-cors", /* we cannot read the reply, only whether the request went out */
+        body: new URLSearchParams(new FormData(elForm))
+      }).then(function () {
+        var msg = document.createElement("p");
+        msg.className = "email-thanks";
+        msg.setAttribute("role", "status");
+        msg.textContent = elForm.getAttribute("data-thanks") || "Thanks! Check your inbox.";
+        elForm.parentNode.replaceChild(msg, elForm);
+      }).catch(function () {
+        /* offline or blocked: fall back to a normal submit in a new tab */
+        if (btn) btn.disabled = false;
+        elForm.submit();
+      });
+    });
+  }
+
   /* ---------- Ko-fi button: swap in Ko-fi's own button once their script loads ---------- */
   var kofis = document.querySelectorAll(".kofi");
   if (kofis.length) {

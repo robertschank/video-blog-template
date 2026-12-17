@@ -2,7 +2,7 @@
 {%- if el.form_action.size > 0 -%}
 <div class="box" id="email-list">
   <h2>{{ el.heading | default: "Email list" }}</h2>
-  <form action="{{ el.form_action }}" method="post" target="_blank" rel="noopener">
+  <form action="{{ el.form_action }}" method="post" target="_blank" rel="noopener" data-thanks="{{ el.thanks_message | default: 'Thanks! Check your inbox for a confirmation email.' | escape }}">
     {%- for field in el.hidden_fields %}
     <input type="hidden" name="{{ field[0] }}" value="{{ field[1] }}">
     {%- endfor %}
