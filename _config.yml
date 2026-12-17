@@ -14,7 +14,7 @@ author:
   tagline: A sentence about what you make.
   photo: ""            # for example /assets/profile.jpg (upload the image into the assets folder)
 
-# Sidebar menu. A Support link is added automatically when _data/tiers.yml has tiers.
+# Sidebar menu. A Support link is added automatically when you set a tip, Ko-fi or monthly link below.
 nav:
   - title: Videos
     url: /
@@ -23,6 +23,9 @@ nav:
 
 # Tips. Any link works: a Stripe Payment Link, Ko-fi, Liberapay, PayPal and so on.
 support:
+  # Monthly support. Paste a recurring payment link (a Ko-fi membership, a Stripe Payment Link, Liberapay and so on).
+  monthly_link: ""
+  monthly_label: Support for $1 / month
   tip_link: ""
   tip_label: Leave a tip
   manage_link: ""      # optional, for example your Stripe customer portal link

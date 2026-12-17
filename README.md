@@ -5,7 +5,7 @@ A free website template for a video blog you own. Your videos, your email list a
 - Video cards from YouTube or Vimeo, with a tag filter, pinned posts and newest/oldest sorting
 - A "Rough cuts" tag for low-effort posts that stay off the main page
 - An email list box that works with any email service
-- A tip button and optional monthly support tiers, using any payment link
+- A tip button and a monthly support button, using any payment link
 - RSS feed, light and dark mode that follows the visitor's device, no analytics scripts
 
 Videos and thumbnails still load from YouTube or Vimeo. This template does not host video files.
@@ -82,7 +82,7 @@ The RSS feed at `/feed.xml` lists new posts. Some email services can send an ema
 
 - **Tip button:** paste any payment or donation link into `support.tip_link`. A Stripe Payment Link, Ko-fi, Liberapay or PayPal link all work. Blank hides the button.
 - **Ko-fi button:** fill in `support.kofi.page` with your Ko-fi page name (the part after `ko-fi.com/`). The sidebar and Support page then show Ko-fi's own button with their logo, and it replaces the plain tip button. You choose the button text and color with `support.kofi.text` and `support.kofi.color`. The button loads a script from ko-fi.com. If that script is blocked, visitors see a plain link to your Ko-fi page instead. If the button does not appear, use the page code from the snippet on Ko-fi's widgets page.
-- **Monthly tiers:** edit `_data/tiers.yml`. Each entry becomes a card on the Support page, and a Support link appears in the menu. To remove the tiers, delete the entries and keep the comment lines.
+- **Monthly support:** paste a recurring payment link into `support.monthly_link`, for example a Ko-fi membership, a Stripe Payment Link or Liberapay. The Support page shows one button, labeled "Support for $1 / month" unless you change `support.monthly_label`. Set the price in your payment service, then make the label match. A Support link appears in the menu once any support link is set.
 - **Managing a subscription:** if you use Stripe, turn on its customer portal and paste the link into `support.manage_link`.
 
 The site only links out to payment pages. It does not know who has paid, so it cannot lock any content. Deliver perks outside the site, for example with an email to your supporters.
