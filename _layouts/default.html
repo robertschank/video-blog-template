@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-font="{{ site.look.font | default: 'helvetica' | escape }}" data-mode="{{ site.look.dark_mode | default: 'auto' | escape }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,9 @@
 <meta property="og:image" content="{{ og_image }}">
 {%- endif %}
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+{%- if site.look.accent_color.size > 0 %}
+<style>:root[data-mode]{--accent:{{ site.look.accent_color | escape }};--accent-text:#fff}</style>
+{%- endif %}
 {% feed_meta %}
 <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 </head>

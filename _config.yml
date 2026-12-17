@@ -27,6 +27,13 @@ support:
   tip_label: Leave a tip
   manage_link: ""      # optional, for example your Stripe customer portal link
 
+  # Ko-fi button (optional). If you fill in page, it replaces the tip button above.
+  # It shows Ko-fi's own button with their logo. You choose the text and color.
+  kofi:
+    page: ""           # the part after ko-fi.com/ , for example yourname
+    text: Support me on Ko-fi
+    color: "#29abe0"
+
 # Email list. Paste the form address from your email service's embed form.
 email_list:
   form_action: ""
@@ -45,7 +52,7 @@ rough_cuts:
 # ---- Optional extras. Skip these; the defaults are fine. ----
 look:
   font: helvetica        # helvetica, serif or system
-  accent_color: "#2f5d50"
+  accent_color: ""       # for example "#2f5d50". Pick a dark color so white button text stays readable. Blank keeps the default.
   dark_mode: auto        # auto follows the visitor's device; or light, or dark
 
 

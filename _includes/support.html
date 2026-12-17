@@ -1,7 +1,5 @@
 {%- assign tiers = site.data.tiers -%}
-{%- if site.support.tip_link.size > 0 %}
-<p><a class="btn inline" href="{{ site.support.tip_link }}" rel="noopener">{{ site.support.tip_label | default: "Leave a tip" }}</a></p>
-{%- endif %}
+{% include tip-button.html inline=true %}
 {%- if tiers.size > 0 %}
 <div class="tiers">
   {%- for tier in tiers %}
