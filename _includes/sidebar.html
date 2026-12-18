@@ -18,7 +18,7 @@
 
   <nav aria-label="Pages">
     {%- for item in site.nav %}
-    <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    <a href="{% if item.url contains '://' %}{{ item.url }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if item.url contains '://' %} rel="noopener"{% endif %}{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
     {%- endfor %}
     {%- if has_support %}
     <a href="{{ '/support/' | relative_url }}"{% if page.url == '/support/' %} aria-current="page"{% endif %}>Support</a>
