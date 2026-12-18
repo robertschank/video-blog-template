@@ -89,6 +89,10 @@ The site only links out to payment pages. It does not know who has paid, so it c
 
 **Never put a secret key in this repository.** Anything starting with `sk_` or `rk_` is secret, and the repository is public. Payment links do not need keys.
 
+## Home page intro and menu links
+
+Write a few sentences in `index.html`, below the lines between the `---` marks, and they appear above the video grid. Leave it empty for no intro. A menu item whose `url` starts with `https://` opens in a new tab and shows a small arrow, so visitors know it leaves your site. Until you post a video, the home page shows the message in `home.empty_message`. Set it to `""` to show nothing.
+
 ## Optional extras
 
 These are in the `look` section at the bottom of `_config.yml`. You can skip all of them.

@@ -54,6 +54,10 @@ rough_cuts:
   note: Everything here is public. These videos just stay off the main page.
 
 
+# Home page. Text in index.html above the video grid is shown as an intro. empty_message is shown until you post a video; set it to "" to show nothing.
+home:
+  empty_message: No videos yet. Add a file to the _posts folder to publish your first one.
+
 # ---- Optional extras. Skip these; the defaults are fine. ----
 look:
   font: helvetica        # helvetica, serif or system
