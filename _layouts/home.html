@@ -6,9 +6,19 @@ layout: default
 {%- assign rough_note = site.rough_cuts.note | default: "Everything here is public. These videos just stay off the main page." -%}
 
 <h2 class="title">{{ page.title | default: "Videos" }}</h2>
+{%- assign intro = content | strip -%}
+{%- if intro.size > 0 %}
+<div class="prose intro">
+  {{ content }}
+</div>
+{%- endif %}
 
+{%- assign empty_msg = site.home.empty_message -%}
+{%- if empty_msg == nil -%}{%- assign empty_msg = "No videos yet. Add a file to the _posts folder to publish your first one." -%}{%- endif -%}
 {% if site.posts.size == 0 %}
-<p class="empty">No videos yet. Add a file to the _posts folder to publish your first one.</p>
+{%- if empty_msg.size > 0 %}
+<p class="empty">{{ empty_msg }}</p>
+{%- endif %}
 {% else %}
 <div data-videos data-rough-tag="{{ rough | escape }}" data-rough-label="{{ rough_label | escape }}">
   <div class="tags" id="tags" role="group" aria-label="Filter by tag" hidden></div>
