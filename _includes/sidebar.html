@@ -1,17 +1,17 @@
-{%- assign photo = site.author.photo -%}
+{%- assign photo = site.profile.photo -%}
 {%- assign has_support = false -%}
 {%- if site.support.kofi.page.size > 0 or site.support.tip_link.size > 0 or site.support.monthly_link.size > 0 -%}{%- assign has_support = true -%}{%- endif -%}
 <aside>
   <div class="profile">
-    <a class="avatar" href="{{ '/about/' | relative_url }}" aria-label="About {{ site.author.name | escape }}">
+    <a class="avatar" href="{{ '/about/' | relative_url }}" aria-label="About {{ site.profile.name | escape }}">
       {%- if photo.size > 0 -%}
         {%- if photo contains "://" -%}<img src="{{ photo }}" alt="">{%- else -%}<img src="{{ photo | relative_url }}" alt="">{%- endif -%}
       {%- endif -%}
     </a>
     <div>
-      <h1><a href="{{ '/about/' | relative_url }}">{{ site.author.name }}</a></h1>
-      {%- if site.author.tagline.size > 0 %}
-      <p>{{ site.author.tagline }}</p>
+      <h1><a href="{{ '/about/' | relative_url }}">{{ site.profile.name }}</a></h1>
+      {%- if site.profile.tagline.size > 0 %}
+      <p>{{ site.profile.tagline }}</p>
       {%- endif %}
     </div>
   </div>

@@ -1,18 +1,22 @@
 # Edit this file first. Leave a value blank ("") to hide that feature.
 
+# Your site's name and a one-line summary. Search engines show them in results, and they appear in browser tabs and link previews (when someone shares your site).
 title: Your Site Name
 description: One line about what you make.
 
-# Your site's address.
-# If your repository is named yourname.github.io, leave baseurl blank.
-# For any other repository name, set baseurl to "/repository-name".
+# Your site's web address.
+#   url:     the address people visit, starting with https:// and with no slash at the end.
+#            For example https://yourname.com or https://yourusername.github.io
+#   baseurl: almost always leave this blank. Only fill it in (like "/my-repo-name") if your site
+#            has no custom domain and its address ends with the name of your repository.
 url: https://yourname.github.io
 baseurl: ""
 
 # The little icon on the browser tab. Blank uses a chili pepper. Type any emoji, or a path to an image such as /assets/favicon.png (upload it to the assets folder).
 favicon: ""
 
-author:
+# The top of the sidebar: your photo, name and tagline. Use a person, a project, a company, whatever the site is for.
+profile:
   name: Your Name
   tagline: A sentence about what you make.
   photo: ""            # for example /assets/profile.jpg (upload the image into the assets folder)
