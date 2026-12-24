@@ -9,6 +9,9 @@ description: One line about what you make.
 url: https://yourname.github.io
 baseurl: ""
 
+# The little icon on the browser tab. Blank uses a chili pepper. Type any emoji, or a path to an image such as /assets/favicon.png (upload it to the assets folder).
+favicon: ""
+
 author:
   name: Your Name
   tagline: A sentence about what you make.
