@@ -1,0 +1,6 @@
+# Testimonials shown on the About page. Add one entry per person, only with their permission.
+# Leave the list empty ([]) to show nothing. Example:
+#
+# - quote: "A few kind words about working together."
+#   name: Sam
+[]

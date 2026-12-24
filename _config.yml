@@ -58,6 +58,10 @@ rough_cuts:
 home:
   empty_message: No videos yet. Add a file to the _posts folder to publish your first one.
 
+# Testimonials. Add quotes in _data/testimonials.yml. form_link is a form (for example a Google Form) where people can send you a few words.
+testimonials:
+  form_link: ""
+
 # ---- Optional extras. Skip these; the defaults are fine. ----
 look:
   font: helvetica        # helvetica, serif or system
