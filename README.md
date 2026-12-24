@@ -93,6 +93,10 @@ The site only links out to payment pages. It does not know who has paid, so it c
 
 Write a few sentences in `index.html`, below the lines between the `---` marks, and they appear above the video grid. Leave it empty for no intro. A menu item whose `url` starts with `https://` opens in a new tab and shows a small arrow, so visitors know it leaves your site. Until you post a video, the home page shows the message in `home.empty_message`. Set it to `""` to show nothing.
 
+## Testimonials
+
+Visitors cannot post reviews on a static site, so you collect them and publish the ones you choose. Make a form (a Google Form works well) with a box for a few words, a name, and a required checkbox that says it is OK to share on your website. Paste its link into `testimonials.form_link` in `_config.yml` and a "Share a few words" link appears at the bottom of the About page. When someone sends you a quote, copy it into `_data/testimonials.yml`. Quotes appear on the About page, and the section stays hidden while the list is empty. Only post a quote with the person's permission.
+
 ## Optional extras
 
 These are in the `look` section at the bottom of `_config.yml`. You can skip all of them.

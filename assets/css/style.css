@@ -108,3 +108,6 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
   .grid.list .card{grid-template-columns:120px 1fr}
 }
 .email-thanks{margin:0;font-size:.9rem;line-height:1.4}
+.testimonials blockquote{margin:0 0 16px;padding-left:14px;border-left:3px solid var(--line)}
+.testimonials blockquote p{margin:0 0 4px}
+.testimonials footer{font-size:.9rem;opacity:.75}

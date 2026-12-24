@@ -1,0 +1,17 @@
+{%- assign items = site.data.testimonials -%}
+{%- if items.size > 0 %}
+<section class="testimonials">
+  <h3>What people say</h3>
+  {%- for t in items %}
+  <blockquote>
+    <p>{{ t.quote | escape }}</p>
+    {%- if t.name.size > 0 %}
+    <footer>&mdash; {{ t.name | escape }}</footer>
+    {%- endif %}
+  </blockquote>
+  {%- endfor %}
+</section>
+{%- endif %}
+{%- if site.testimonials.form_link.size > 0 %}
+<p class="small">Worked with me? <a href="{{ site.testimonials.form_link }}" target="_blank" rel="noopener">Share a few words &#8599;</a></p>
+{%- endif %}
