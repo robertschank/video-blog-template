@@ -16,7 +16,7 @@ baseurl: ""
 favicon: ""
 
 # The top of the sidebar: your photo, name and tagline. Use a person, a project, a company, whatever the site is for.
-profile:
+profile: &profile
   name: Your Name
   tagline: A sentence about what you make.
   photo: ""            # for example /assets/profile.jpg (upload the image into the assets folder)
@@ -77,6 +77,7 @@ look:
 
 
 # ---- Nothing below needs changing ----
+author: *profile    # lets the RSS feed use your profile name
 permalink: /videos/:title/
 
 plugins:
