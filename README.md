@@ -97,6 +97,10 @@ Write a few sentences in `index.html`, below the lines between the `---` marks, 
 
 Visitors cannot post reviews on a static site, so you collect them and publish the ones you choose. Make a form (a Google Form works well) with a box for a few words, a name, and a required checkbox that says it is OK to share on your website. Paste its link into `testimonials.form_link` in `_config.yml` and a "Share a few words" link appears at the bottom of the About page. When someone sends you a quote, copy it into `_data/testimonials.yml`. Quotes appear on the About page, and the section stays hidden while the list is empty. Only post a quote with the person's permission.
 
+## Browser tab icon
+
+The small icon on the browser tab is a chili pepper by default. To change it, set `favicon` in `_config.yml`: type any emoji (for example `🌲`), or give the path to a square PNG or SVG you uploaded to the `assets` folder (for example `/assets/favicon.png`). Browsers keep old icons for a while, so a new one can take a refresh or two to show up.
+
 ## Optional extras
 
 These are in the `look` section at the bottom of `_config.yml`. You can skip all of them.
