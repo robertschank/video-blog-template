@@ -1,12 +1,12 @@
 /* Colors, font and dark mode come from the "look" settings in _config.yml. */
-:root{--c0:#e3efe8;--c1:#fde6e1;--c2:#e8e5f6;--c3:#fff1cf;--c4:#dcedf6;--c5:#f8e3ee;--bg:#f6f6f4;--card:#fff;--text:#1d1d1b;--muted:#6a6a65;--line:#deded9;--accent:#2f5d50;--accent-text:#fff;
+:root{--c0:#fde9e3;--c1:#ffefd9;--c2:#fff6d8;--c3:#fdeaf0;--c4:#f7eaf4;--c5:#fbeee6;--c6:#fff0e0;--c7:#f6efe3;--c8:#fbe8e8;--c9:#fff3e8;--c10:#f9ebe0;--c11:#fdf0f4;--bg:#f6f6f4;--card:#fff;--text:#1d1d1b;--muted:#6a6a65;--line:#deded9;--accent:#2e7764;--accent-text:#fff;
   --font:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-ui:"Helvetica Neue",Helvetica,Arial,sans-serif}
 html[data-font="serif"]{--font:Georgia,"Times New Roman",serif;--font-ui:system-ui,sans-serif}
 html[data-font="system"]{--font:system-ui,sans-serif;--font-ui:system-ui,sans-serif}
 @media (prefers-color-scheme:dark){
-  html[data-mode="auto"]{--c0:#2b3b34;--c1:#3f2f2c;--c2:#33304a;--c3:#3d3726;--c4:#263a44;--c5:#40303b;--bg:#161615;--card:#201f1e;--text:#ecece8;--muted:#9a9a93;--line:#34332f;--accent:#7fb5a3;--accent-text:#10201b}
+  html[data-mode="auto"]{--c0:#3f2f2c;--c1:#3d3426;--c2:#3d3a26;--c3:#402f3a;--c4:#382f40;--c5:#3f3129;--c6:#3e3328;--c7:#37332b;--c8:#402c2e;--c9:#3b3229;--c10:#3a2e2a;--c11:#3d3036;--bg:#161615;--card:#201f1e;--text:#ecece8;--muted:#9a9a93;--line:#34332f;--accent:#82c9b6;--accent-text:#10201b}
 }
-html[data-mode="dark"]{--c0:#2b3b34;--c1:#3f2f2c;--c2:#33304a;--c3:#3d3726;--c4:#263a44;--c5:#40303b;--bg:#161615;--card:#201f1e;--text:#ecece8;--muted:#9a9a93;--line:#34332f;--accent:#7fb5a3;--accent-text:#10201b}
+html[data-mode="dark"]{--c0:#3f2f2c;--c1:#3d3426;--c2:#3d3a26;--c3:#402f3a;--c4:#382f40;--c5:#3f3129;--c6:#3e3328;--c7:#37332b;--c8:#402c2e;--c9:#3b3229;--c10:#3a2e2a;--c11:#3d3036;--bg:#161615;--card:#201f1e;--text:#ecece8;--muted:#9a9a93;--line:#34332f;--accent:#82c9b6;--accent-text:#10201b}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--font)}
@@ -52,6 +52,12 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .tag[data-c="3"],.tag-link[data-c="3"]{background:var(--c3)}
 .tag[data-c="4"],.tag-link[data-c="4"]{background:var(--c4)}
 .tag[data-c="5"],.tag-link[data-c="5"]{background:var(--c5)}
+.tag[data-c="6"],.tag-link[data-c="6"]{background:var(--c6)}
+.tag[data-c="7"],.tag-link[data-c="7"]{background:var(--c7)}
+.tag[data-c="8"],.tag-link[data-c="8"]{background:var(--c8)}
+.tag[data-c="9"],.tag-link[data-c="9"]{background:var(--c9)}
+.tag[data-c="10"],.tag-link[data-c="10"]{background:var(--c10)}
+.tag[data-c="11"],.tag-link[data-c="11"]{background:var(--c11)}
 .tag[aria-pressed="true"]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
 .tag.rough{border-style:dashed}
 .tag.rough:not([aria-pressed="true"]){color:var(--muted)}
@@ -117,3 +123,4 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .testimonials blockquote{margin:0 0 16px;padding-left:14px;border-left:3px solid var(--line)}
 .testimonials blockquote p{margin:0 0 4px}
 .testimonials footer{font-size:.9rem;opacity:.75}
+.reveal-email{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
