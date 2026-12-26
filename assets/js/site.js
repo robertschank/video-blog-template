@@ -2,6 +2,16 @@
 (function () {
   "use strict";
 
+  /* Each tag gets one of six soft colors, always the same color for the same tag. */
+  function tagColor(text) {
+    var h = 0;
+    for (var i = 0; i < text.length; i++) { h = (h * 31 + text.charCodeAt(i)) % 6; }
+    return String(h);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".tag-link"), function (a) {
+    a.setAttribute("data-c", tagColor(a.textContent.trim()));
+  });
+
   /* ---------- Tag filter, sorting, pinned ---------- */
   var root = document.querySelector("[data-videos]");
   if (root) {
@@ -63,6 +73,7 @@
         b.className = "tag" + (x === ROUGH ? " rough" : "");
         b.textContent = x === ROUGH ? ROUGH_LABEL : (x || "All");
         b.setAttribute("aria-pressed", String(x === sel));
+        if (x && x !== ROUGH) { b.setAttribute("data-c", tagColor(x)); }
         b.onclick = function () {
           if (x) {
             location.hash = encodeURIComponent(x);
