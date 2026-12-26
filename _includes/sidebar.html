@@ -8,12 +8,12 @@
         {%- if photo contains "://" -%}<img src="{{ photo }}" alt="">{%- else -%}<img src="{{ photo | relative_url }}" alt="">{%- endif -%}
       {%- endif -%}
     </a>
-    <div>
-      <h1><a href="{{ '/about/' | relative_url }}">{{ site.profile.name }}</a></h1>
+    <a class="who" href="{{ '/' | relative_url }}">
+      <h1>{{ site.profile.name }}</h1>
       {%- if site.profile.tagline.size > 0 %}
       <p>{{ site.profile.tagline }}</p>
       {%- endif %}
-    </div>
+    </a>
   </div>
 
   <nav aria-label="Pages">
