@@ -91,7 +91,9 @@ The site only links out to payment pages. It does not know who has paid, so it c
 
 ## Home page intro and menu links
 
-Write a few sentences in `index.html`, below the lines between the `---` marks, and they appear above the video grid. Leave it empty for no intro. A menu item whose `url` starts with `https://` opens in a new tab and shows a small arrow, so visitors know it leaves your site. Until you post a video, the home page shows the message in `home.empty_message`. Set it to `""` to show nothing.
+Write a few sentences in `index.html`, below the lines between the `---` marks, and they appear above the video grid. Leave it empty for no intro. To show an email address that is not sitting in plain text for spam bots, write `<button type="button" class="reveal-email" data-user="name" data-domain="example.com">show email</button>` in the intro. Clicking it turns into a link to name@example.com. For a button-styled link on its own line, put a blank line before it and add `{: .btn .inline}` right after it, like `[Book a call](https://example.com){: .btn .inline}`. The intro lives in `index.md` (not `index.html`), so markdown works there.
+
+A menu item whose `url` starts with `https://` opens in a new tab and shows a small arrow, so visitors know it leaves your site. Until you post a video, the home page shows the message in `home.empty_message`. Set it to `""` to show nothing.
 
 ## Testimonials
 
@@ -108,7 +110,7 @@ These are in the `look` section at the bottom of `_config.yml`. You can skip all
 | Setting | Choices |
 | --- | --- |
 | `font` | `helvetica` (default), `serif` or `system` |
-| `accent_color` | A color such as `"#2f5d50"`. Pick a dark one so the white button text stays readable. Blank keeps the default |
+| `accent_color` | A color such as `"#8a3b2f"`. Pick a dark one so the white button text stays readable. Blank keeps the default |
 | `dark_mode` | `auto` follows the visitor's device (default), `light` or `dark` |
 
 ## Use your own domain, or run more than one site

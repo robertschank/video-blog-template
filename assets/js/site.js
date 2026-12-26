@@ -2,14 +2,25 @@
 (function () {
   "use strict";
 
-  /* Each tag gets one of six soft colors, always the same color for the same tag. */
+  /* Each tag gets one of twelve soft colors, always the same color for the same tag. */
   function tagColor(text) {
     var h = 0;
-    for (var i = 0; i < text.length; i++) { h = (h * 31 + text.charCodeAt(i)) % 6; }
+    for (var i = 0; i < text.length; i++) { h = (h * 31 + text.charCodeAt(i)) % 12; }
     return String(h);
   }
   Array.prototype.forEach.call(document.querySelectorAll(".tag-link"), function (a) {
     a.setAttribute("data-c", tagColor(a.textContent.trim()));
+  });
+
+  /* "show email" buttons: the address is put together only when someone clicks. */
+  Array.prototype.forEach.call(document.querySelectorAll(".reveal-email"), function (b) {
+    b.addEventListener("click", function () {
+      var addr = b.getAttribute("data-user") + "@" + b.getAttribute("data-domain");
+      var a = document.createElement("a");
+      a.href = "mailto:" + addr;
+      a.textContent = addr;
+      b.parentNode.replaceChild(a, b);
+    });
   });
 
   /* ---------- Tag filter, sorting, pinned ---------- */

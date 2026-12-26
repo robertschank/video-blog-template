@@ -72,7 +72,7 @@ testimonials:
 # ---- Optional extras. Skip these; the defaults are fine. ----
 look:
   font: helvetica        # helvetica, serif or system
-  accent_color: ""       # for example "#2f5d50". Pick a dark color so white button text stays readable. Blank keeps the default.
+  accent_color: ""       # for example "#8a3b2f". Pick a dark color so white button text stays readable. Blank keeps the default.
   dark_mode: auto        # auto follows the visitor's device; or light, or dark
 
 
