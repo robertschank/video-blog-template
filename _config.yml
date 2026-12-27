@@ -12,16 +12,16 @@ description: One line about what you make.
 url: https://yourname.github.io
 baseurl: ""
 
-# The little icon on the browser tab. Blank uses a chili pepper. Type any emoji, or a path to an image such as /assets/favicon.png (upload it to the assets folder).
-favicon: ""
+# The little icon on the browser tab. Type any emoji, or a path to an image such as /assets/favicon.png (upload it to the assets folder).
+favicon: "🌶️"
 
 # The top of the sidebar: your photo, name and tagline. Use a person, a project, a company, whatever the site is for.
-profile: &profile
+profile: &profile # (Leave this as is.)
   name: Your Name
   tagline: A sentence about what you make.
   photo: ""            # for example /assets/profile.jpg (upload the image into the assets folder)
 
-# Sidebar menu. A url can be a page on this site (/about/) or a full link (https://...), for example a booking page.
+# Sidebar menu. A url can be a page on this site (/about/) or a full link (https://...)
 # A Support link is added automatically when you set a tip, Ko-fi or monthly link below.
 nav:
   - title: Videos
