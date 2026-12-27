@@ -24,7 +24,7 @@
     <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
     {%- endif %}
     {%- endfor %}
-    {%- if has_support %}
+    {%- if has_support and site.support.page != false %}
     <a href="{{ '/support/' | relative_url }}"{% if page.url == '/support/' %} aria-current="page"{% endif %}>Support</a>
     {%- endif %}
   </nav>
@@ -33,9 +33,9 @@
 
   {%- if has_support %}
   <div class="box" id="support">
-    <h2>Support</h2>
+    <h2>{{ site.support.heading | default: 'Support' }}</h2>
     {% include tip-button.html %}
-    {%- if site.support.monthly_link.size > 0 %}
+    {%- if site.support.monthly_link.size > 0 and site.support.page != false %}
     <p class="small"><a href="{{ '/support/' | relative_url }}">Support monthly</a></p>
     {%- endif %}
   </div>
