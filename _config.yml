@@ -43,6 +43,7 @@ support:
   # Ko-fi button (optional). If you fill in page, it replaces the tip button above.
   # It shows Ko-fi's own button with their logo. You choose the text and color.
   kofi:
+    style: ""         # "outline" for an outlined button instead of a filled one
     page: ""           # the part after ko-fi.com/ , for example yourname
     text: Support me on Ko-fi
     color: "#29abe0"
