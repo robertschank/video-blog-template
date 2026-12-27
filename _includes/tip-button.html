@@ -6,7 +6,7 @@
 {%- endcomment -%}
 {%- assign k = site.support.kofi -%}
 {%- if k.page.size > 0 -%}
-<div class="tip{% if include.inline %} tip-page{% endif %}{% if k.style == 'outline' %} outline{% endif %}" style="--kofi: {{ k.color | default: '#29abe0' | escape }}">
+<div class="tip{% if include.inline %} tip-page{% endif %}">
   <div class="kofi" data-page="{{ k.page | escape }}" data-text="{{ k.text | default: 'Support me on Ko-fi' | escape }}" data-color="{{ k.color | default: '#29abe0' | escape }}">
     <a class="btn{% if include.inline %} inline{% endif %}" href="https://ko-fi.com/{{ k.page | uri_escape }}" rel="noopener">{{ k.text | default: "Support me on Ko-fi" }}</a>
   </div>
