@@ -1,85 +1,145 @@
-# Edit this file first. Leave a value blank ("") to hide that feature.
+# This is the settings file. Each section shows what it does, then an example.
+# Lines starting with # are notes and do nothing. To use an example, remove the # at the start of its lines.
+# Leave a value blank ("") to hide that feature.
 
-# Your site's name and a one-line summary. Search engines show them in results, and they appear in browser tabs and link previews (when someone shares your site).
+# ---- Your site ----
+
+# Your site's name and a one-line summary.
+# Search engines show them in results, and they appear in browser tabs and link previews
+# (the card that shows up when someone shares your link).
+#   Example:  title: Mara Builds
+#             description: Furniture and garden structures, made by hand.
 title: Your Site Name
 description: One line about what you make.
 
 # Your site's web address.
-#   url:     the address people visit, starting with https:// and with no slash at the end.
-#            For example https://yourname.com or https://yourusername.github.io
-#   baseurl: almost always leave this blank. Only fill it in (like "/my-repo-name") if your site
-#            has no custom domain and its address ends with the name of your repository.
+#   url      is what people type to visit you. Start with https:// and leave off the final slash.
+#              Example:  url: https://mara.com
+#              Example:  url: https://mara.github.io
+#   baseurl  is almost always blank. Fill it in only if you have no custom domain and your
+#            address ends with the name of your repository.
+#              Example:  baseurl: /my-repo-name
 url: https://yourname.github.io
 baseurl: ""
 
-# The little icon on the browser tab. Type any emoji, or a path to an image such as /assets/favicon.png (upload it to the assets folder).
+# The little icon on the browser tab. Type an emoji or the path to an image you uploaded.
+#   Example:  favicon: "🪵"
+#   Example:  favicon: /assets/favicon.png
 favicon: "🌶️"
 
-# The top of the sidebar: your photo, name and tagline. Use a person, a project, a company, whatever the site is for.
-profile: &profile # (Leave this as is.)
+# The top of the sidebar. Use a person, a project or a company, whatever the site is for.
+# Upload your photo into the assets folder and point to it.
+#   Example:  name: Mara
+#             tagline: Furniture and garden structures, made by hand.
+#             photo: /assets/profile.jpg
+profile: &profile # (Leave this line as is.)
   name: Your Name
   tagline: A sentence about what you make.
-  photo: ""            # for example /assets/profile.jpg (upload the image into the assets folder)
+  photo: ""
 
-# Sidebar menu. A url can be a page on this site (/about/) or a full link (https://...)
-# A Support link is added automatically when you set a tip, Ko-fi or monthly link below.
+# ---- Menu ----
+
+# The links in the sidebar menu. Each one has a title (the words shown) and a url (where it goes).
+# The page you are on is underlined.
+#
+# To add a page of your own, like a "Gear" page:
+#   1. In the main folder, create a file called gear.md that starts with these four lines,
+#      then write your page below them:
+#          ---
+#          title: Gear
+#          permalink: /gear/
+#          ---
+#   2. Add it to the menu, using the same permalink as the url:
+#          - title: Gear
+#            url: /gear/
+#
+# A full link works too. It opens in a new tab:
+#          - title: Book a call
+#            url: https://example.com/book
+#
+# A Support link is added for you when you set a tip, Ko-fi or monthly link below.
 nav:
   - title: Videos
     url: /
   - title: About
     url: /about/
 
-# Tips. Any link works: a Stripe Payment Link, Ko-fi, Liberapay, PayPal and so on.
+# ---- Support ----
+
+# Ways for people to tip or support you. Any link works: Stripe Payment Link, Ko-fi, Liberapay, PayPal.
 support:
-  page: true           # set to false to hide the Support page and its menu link (the sidebar box stays)
-  heading: Support     # title of the sidebar box, for example "Pay what works"
-  # Monthly support. Paste a recurring payment link (a Ko-fi membership, a Stripe Payment Link, Liberapay and so on).
+  page: true           # false hides the Support page and its menu link. The sidebar box stays.
+  heading: Support     # the title of the sidebar box. Example: Pay what works
+
+  # Monthly support: paste a recurring payment link.
+  #   Example:  monthly_link: https://buy.stripe.com/abc123
+  #             monthly_label: Support for $3 / month
   monthly_link: ""
   monthly_label: Support for $1 / month
+
+  # One-time tips: paste any payment link.
+  #   Example:  tip_link: https://paypal.me/mara
+  #             tip_label: Buy me a coffee
   tip_link: ""
   tip_label: Leave a tip
-  manage_link: ""      # optional, for example your Stripe customer portal link
+  manage_link: ""      # optional. Where supporters manage their plan, like a Stripe customer portal link.
 
-  # Ko-fi button (optional). If you fill in page, it replaces the tip button above.
-  # It shows Ko-fi's own button with their logo. You choose the text and color.
+  # Ko-fi (optional). If you fill in page, Ko-fi's own button with their logo replaces the tip button above.
+  #   Example:  page: mara      (your page is ko-fi.com/mara)
+  #             text: Support me on Ko-fi
+  #             color: "#29abe0"
   kofi:
-    page: ""           # the part after ko-fi.com/ , for example yourname
+    page: ""
     text: Support me on Ko-fi
     color: "#29abe0"
 
-# Email list. Paste the form address from your email service's embed form.
+# ---- Email list ----
+
+# Paste the form details from your email service's embed code. The README has a step by step for MailerLite.
+#   Example (MailerLite):
+#     form_action: https://assets.mailerlite.com/jsonp/123456/forms/123456789/subscribe
+#     field_name: fields[email]
+#     hidden_fields: {ml-submit: "1", anticsrf: "true"}
 email_list:
   form_action: ""
-  field_name: email    # the name of the email field in your service's embed code
-  hidden_fields: {}    # extra hidden fields from the embed code, for example {embed: "1"}
+  field_name: email    # the name of the email field in the embed code
+  hidden_fields: {}    # any other hidden fields from the embed code
   heading: Email list
-  style: ""          # "outline" for an outlined Subscribe button instead of a filled one
+  style: ""            # outline gives an outlined Subscribe button instead of a filled one
   button_label: Subscribe
-  thanks_message: Thanks! Check your inbox for a confirmation email.   # shown on the page after someone subscribes
+  thanks_message: Thanks! Check your inbox for a confirmation email.   # shown after someone subscribes
 
-# Posts with this tag stay off the main page. They are still public.
+# ---- Videos ----
+
+# Videos with this tag stay off the main page, but they are still public.
+# To use it, add the tag to a video's top lines, like:  tags: [rough-cuts]
 rough_cuts:
   tag: rough-cuts
   label: Rough cuts
   note: Everything here is public. These videos just stay off the main page.
 
-
-# Home page. Text in index.html above the video grid is shown as an intro. empty_message is shown until you post a video; set it to "" to show nothing.
+# The home page. The text you write in index.md shows above the video grid as an intro.
+# empty_message shows until you post your first video. Set it to "" to show nothing.
 home:
   empty_message: No videos yet. Add a file to the _posts folder to publish your first one.
 
-# Testimonials. Add quotes in _data/testimonials.yml. form_link is a form (for example a Google Form) where people can send you a few words.
+# ---- Testimonials ----
+
+# Quotes from people you've worked with, shown at the bottom of the About page. Add them in _data/testimonials.yml.
+# form_link is a form where people can send you a few words.
+#   Example:  form_link: https://forms.gle/abc123
 testimonials:
   form_link: ""
 
-# ---- Optional extras. Skip these; the defaults are fine. ----
+# ---- Optional extras. Skip these, the defaults are fine. ----
+
 look:
   font: helvetica        # helvetica, serif or system
-  accent_color: ""       # for example "#8a3b2f". Pick a dark color so white button text stays readable. Blank keeps the default.
-  dark_mode: auto        # auto follows the visitor's device; or light, or dark
-
+  accent_color: ""       # Example: "#8a3b2f". Pick a dark color so the white button text stays readable.
+  dark_mode: auto        # auto follows the visitor's device. Or use light, or dark.
 
 # ---- Nothing below needs changing ----
+
 author: *profile    # lets the RSS feed use your profile name
 permalink: /videos/:title/
 
