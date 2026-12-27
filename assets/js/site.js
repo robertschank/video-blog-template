@@ -29,6 +29,7 @@
     var ROUGH = root.getAttribute("data-rough-tag");
     var ROUGH_LABEL = root.getAttribute("data-rough-label");
     var tagsEl = document.getElementById("tags");
+    var filterbar = document.getElementById("filterbar");
     var toolbar = document.getElementById("toolbar");
     var grid = document.getElementById("grid");
     var head = document.getElementById("head");
@@ -117,14 +118,14 @@
       grid.className = "grid" + (sel ? " list" : "");
       var n = shown.length + (shown.length === 1 ? " video" : " videos");
       head.textContent = sel ? (sel === ROUGH ? ROUGH_LABEL : "Tag: " + sel) + ", " + n : "";
+      toolbar.hidden = !sel;
       note.hidden = sel !== ROUGH;
       emptyEl.hidden = shown.length > 0;
     };
 
     sortEl.onchange = function () { order = sortEl.value; render(); };
     window.addEventListener("hashchange", render);
-    tagsEl.hidden = false;
-    toolbar.hidden = false;
+    filterbar.hidden = false;
     render();
   }
 
