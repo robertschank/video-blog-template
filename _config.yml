@@ -31,6 +31,8 @@ nav:
 
 # Tips. Any link works: a Stripe Payment Link, Ko-fi, Liberapay, PayPal and so on.
 support:
+  page: true           # set to false to hide the Support page and its menu link (the sidebar box stays)
+  heading: Support     # title of the sidebar box, for example "Pay what works"
   # Monthly support. Paste a recurring payment link (a Ko-fi membership, a Stripe Payment Link, Liberapay and so on).
   monthly_link: ""
   monthly_label: Support for $1 / month
