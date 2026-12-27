@@ -1,12 +1,12 @@
 /* Colors, font and dark mode come from the "look" settings in _config.yml. */
-:root{--c0:#fde4e4;--c1:#fde8df;--c2:#ffeadb;--c3:#fff1d6;--c4:#fffbd6;--c5:#f1f8d9;--c6:#e3f5df;--c7:#dcf5ea;--c8:#dcf3f5;--c9:#e0eefb;--c10:#e6e6fa;--c11:#f0e6f8;--bg:#f6f6f4;--card:#fff;--text:#1d1d1b;--muted:#6a6a65;--line:#deded9;--accent:#2e7764;--accent-text:#fff;
+:root{--c0:#fddcdc;--c1:#ffe6cc;--c2:#fff6c4;--c3:#dcf3d9;--c4:#d6ebfb;--c5:#e1defa;--c6:#f1dcfa;--bg:#f6f6f4;--card:#fff;--text:#1d1d1b;--muted:#6a6a65;--line:#deded9;--accent:#2e7764;--accent-text:#fff;
   --font:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-ui:"Helvetica Neue",Helvetica,Arial,sans-serif}
 html[data-font="serif"]{--font:Georgia,"Times New Roman",serif;--font-ui:system-ui,sans-serif}
 html[data-font="system"]{--font:system-ui,sans-serif;--font-ui:system-ui,sans-serif}
 @media (prefers-color-scheme:dark){
-  html[data-mode="auto"]{--c0:#442b2b;--c1:#44312a;--c2:#453627;--c3:#433a25;--c4:#403f25;--c5:#36402a;--c6:#2b4029;--c7:#274037;--c8:#253e42;--c9:#26364a;--c10:#302f4d;--c11:#3a2f49;--bg:#161615;--card:#201f1e;--text:#ecece8;--muted:#9a9a93;--line:#34332f;--accent:#82c9b6;--accent-text:#10201b}
+  html[data-mode="auto"]{--c0:#4a2b2b;--c1:#4a3422;--c2:#46401f;--c3:#2b4029;--c4:#26384c;--c5:#302f50;--c6:#3d2f4b;--bg:#161615;--card:#201f1e;--text:#ecece8;--muted:#9a9a93;--line:#34332f;--accent:#82c9b6;--accent-text:#10201b}
 }
-html[data-mode="dark"]{--c0:#442b2b;--c1:#44312a;--c2:#453627;--c3:#433a25;--c4:#403f25;--c5:#36402a;--c6:#2b4029;--c7:#274037;--c8:#253e42;--c9:#26364a;--c10:#302f4d;--c11:#3a2f49;--bg:#161615;--card:#201f1e;--text:#ecece8;--muted:#9a9a93;--line:#34332f;--accent:#82c9b6;--accent-text:#10201b}
+html[data-mode="dark"]{--c0:#4a2b2b;--c1:#4a3422;--c2:#46401f;--c3:#2b4029;--c4:#26384c;--c5:#302f50;--c6:#3d2f4b;--bg:#161615;--card:#201f1e;--text:#ecece8;--muted:#9a9a93;--line:#34332f;--accent:#82c9b6;--accent-text:#10201b}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--font)}
@@ -54,11 +54,6 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .tag[data-c="4"],.tag-link[data-c="4"]{background:var(--c4)}
 .tag[data-c="5"],.tag-link[data-c="5"]{background:var(--c5)}
 .tag[data-c="6"],.tag-link[data-c="6"]{background:var(--c6)}
-.tag[data-c="7"],.tag-link[data-c="7"]{background:var(--c7)}
-.tag[data-c="8"],.tag-link[data-c="8"]{background:var(--c8)}
-.tag[data-c="9"],.tag-link[data-c="9"]{background:var(--c9)}
-.tag[data-c="10"],.tag-link[data-c="10"]{background:var(--c10)}
-.tag[data-c="11"],.tag-link[data-c="11"]{background:var(--c11)}
 .tag[aria-pressed="true"]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
 .tag.rough{border-style:dashed}
 .tag.rough:not([aria-pressed="true"]){color:var(--muted)}

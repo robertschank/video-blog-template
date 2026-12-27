@@ -2,13 +2,13 @@
 (function () {
   "use strict";
 
-  /* Tags are sorted A to Z, then given the twelve soft colors in rainbow order, looping. */
+  /* Tags are sorted A to Z, then given the seven soft rainbow colors (red, orange, yellow, green, blue, indigo, violet), looping. */
   var allTags = [];
   try { allTags = JSON.parse(document.body.getAttribute("data-tags") || "[]"); } catch (e) {}
   allTags.sort(function (x, y) { return x.localeCompare(y); });
   function tagColor(text) {
     var i = allTags.indexOf(text);
-    return String(i < 0 ? 0 : i % 12);
+    return String(i < 0 ? 0 : i % 7);
   }
   Array.prototype.forEach.call(document.querySelectorAll(".tag-link"), function (a) {
     a.setAttribute("data-c", tagColor(a.textContent.trim()));
