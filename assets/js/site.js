@@ -85,7 +85,7 @@
         var b = document.createElement("button");
         b.type = "button";
         b.className = "tag" + (x === ROUGH ? " rough" : "");
-        b.textContent = x === ROUGH ? ROUGH_LABEL : (x || "All");
+        b.textContent = x === ROUGH ? ROUGH_LABEL : (x || "All tags");
         b.setAttribute("aria-pressed", String(x === sel));
         if (x && x !== ROUGH) { b.setAttribute("data-c", tagColor(x)); }
         b.onclick = function () {
