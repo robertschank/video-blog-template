@@ -54,7 +54,7 @@ Give a post the tag `rough-cuts` and it stays off the main page. It only appears
 ## Email list
 
 1. Pick an email service that gives you an embeddable signup form. Before you commit to one, check its free subscriber limit and confirm it lets you export your subscribers as a CSV file.
-2. Copy the form's `action` address from its embed code into `email_list.form_action` in `_config.yml`. If the embed code has an email field with a different name, set `field_name`. If it has hidden fields, add them under `hidden_fields`.
+2. Copy the form's `action` address from its embed code into `email_list.form_action` in `_config.yml`. If the embed code has an email field with a different name, set `field_name`. If it has hidden fields, add them under `hidden_fields`. Set `email_list.style: outline` for an outlined Subscribe button instead of a filled one.
 3. Leave `form_action` blank and the box disappears.
 
 When someone subscribes, the site sends the signup in the background and shows a thank-you message on the page. Change the message with `email_list.thanks_message`. The page cannot read the service's reply, so it cannot tell a rejected signup from an accepted one. Test with your own address after you set it up.
@@ -81,7 +81,7 @@ The RSS feed at `/feed.xml` lists new posts. Some email services can send an ema
 ## Tips and support
 
 - **Tip button:** paste any payment or donation link into `support.tip_link`. A Stripe Payment Link, Ko-fi, Liberapay or PayPal link all work. Blank hides the button.
-- **Ko-fi button:** fill in `support.kofi.page` with your Ko-fi page name (the part after `ko-fi.com/`). The sidebar and Support page then show Ko-fi's own button with their logo, and it replaces the plain tip button. You choose the button text and color with `support.kofi.text` and `support.kofi.color`. Set `support.kofi.style: outline` for an outlined button instead of a filled one. The button loads a script from ko-fi.com. If that script is blocked, visitors see a plain link to your Ko-fi page instead. If the button does not appear, use the page code from the snippet on Ko-fi's widgets page.
+- **Ko-fi button:** fill in `support.kofi.page` with your Ko-fi page name (the part after `ko-fi.com/`). The sidebar and Support page then show Ko-fi's own button with their logo, and it replaces the plain tip button. You choose the button text and color with `support.kofi.text` and `support.kofi.color`. The button loads a script from ko-fi.com. If that script is blocked, visitors see a plain link to your Ko-fi page instead. If the button does not appear, use the page code from the snippet on Ko-fi's widgets page.
 - **Monthly support:** paste a recurring payment link into `support.monthly_link`, for example a Ko-fi membership, a Stripe Payment Link or Liberapay. The Support page shows one button, labeled "Support for $1 / month" unless you change `support.monthly_label`. Set the price in your payment service, then make the label match. A Support link appears in the menu once any support link is set. To keep only the sidebar box and drop the Support page, set `support.page: false`. Change the box title with `support.heading`.
 - **Managing a subscription:** if you use Stripe, turn on its customer portal and paste the link into `support.manage_link`.
 
