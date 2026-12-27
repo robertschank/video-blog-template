@@ -21,14 +21,14 @@ layout: default
 {%- endif %}
 {% else %}
 <div data-videos data-rough-tag="{{ rough | escape }}" data-rough-label="{{ rough_label | escape }}">
-  <div class="tags" id="tags" role="group" aria-label="Filter by tag" hidden></div>
-  <div class="toolbar" id="toolbar" hidden>
-    <p class="head" id="head"></p>
-    <select id="sort" aria-label="Sort videos">
+  <div class="filterbar" id="filterbar" hidden>
+    <select class="sort" id="sort" aria-label="Sort videos">
       <option value="newest">Newest first</option>
       <option value="oldest">Oldest first</option>
     </select>
+    <div class="tags" id="tags" role="group" aria-label="Filter by tag"></div>
   </div>
+  <div class="toolbar" id="toolbar" hidden><p class="head" id="head"></p></div>
   <p class="note" id="note" hidden>{{ rough_note }}</p>
   <div class="grid" id="grid">
     {%- for post in site.posts %}
