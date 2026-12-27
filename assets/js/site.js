@@ -2,11 +2,13 @@
 (function () {
   "use strict";
 
-  /* Each tag gets one of twelve soft colors, always the same color for the same tag. */
+  /* Tags are sorted A to Z, then given the twelve soft colors in rainbow order, looping. */
+  var allTags = [];
+  try { allTags = JSON.parse(document.body.getAttribute("data-tags") || "[]"); } catch (e) {}
+  allTags.sort(function (x, y) { return x.localeCompare(y); });
   function tagColor(text) {
-    var h = 0;
-    for (var i = 0; i < text.length; i++) { h = (h * 31 + text.charCodeAt(i)) % 12; }
-    return String(h);
+    var i = allTags.indexOf(text);
+    return String(i < 0 ? 0 : i % 12);
   }
   Array.prototype.forEach.call(document.querySelectorAll(".tag-link"), function (a) {
     a.setAttribute("data-c", tagColor(a.textContent.trim()));
