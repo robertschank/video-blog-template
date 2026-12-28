@@ -1,6 +1,14 @@
 # Video blog template
 
-A free website template for a video blog you own. Your videos, your email list and your support links live on a site you control, hosted for free on GitHub Pages. No platform in the middle.
+Where you share your work quietly shapes the work you make.
+
+Social media is a good way to be found. But being found and having a place of your own are two different things.
+
+This template gives you the second: a website with your videos, your email list, and a tip jar. You own all of it. Get it up and running for free in about 15 minutes. Keep posting wherever you like, and point people to your site.
+
+You get a free address like yourusername.github.io. A shorter one like yourname.com costs about $12 a year, and you can connect it anytime.
+
+What's in it:
 
 - Video cards from YouTube or Vimeo, with a tag filter, pinned posts and newest/oldest sorting
 - A "Rough cuts" tag for low-effort posts that stay off the main page
