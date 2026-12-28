@@ -120,7 +120,10 @@ rough_cuts:
 
 # The home page. The text you write in index.md shows above the video grid as an intro.
 # empty_message shows until you post your first video. Set it to "" to show nothing.
+# popup_player: clicking a video on the home page plays it in a pop-up window, without leaving the page.
+# Set it to false if you would rather open each video's own page.
 home:
+  popup_player: true
   empty_message: No videos yet. Add a file to the _posts folder to publish your first one.
 
 # ---- Testimonials ----

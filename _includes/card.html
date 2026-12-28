@@ -2,8 +2,15 @@
 {%- if include.post.tags contains include.rough -%}{%- assign is_rough = true -%}{%- endif -%}
 {%- capture thumb %}{% include thumb.html post=include.post %}{% endcapture -%}
 {%- assign thumb = thumb | strip -%}
+{%- assign p = include.post -%}
+{%- assign embed = "" -%}
+{%- if site.home.popup_player != false -%}
+  {%- if p.youtube_id -%}{%- assign embed = "https://www.youtube-nocookie.com/embed/" | append: p.youtube_id | append: "?autoplay=1&rel=0" -%}
+  {%- elsif p.vimeo_id -%}{%- assign embed = "https://player.vimeo.com/video/" | append: p.vimeo_id | append: "?autoplay=1" -%}
+  {%- endif -%}
+{%- endif -%}
 {%- assign hue = include.post.title | size | times: 47 | modulo: 360 -%}
-<a class="card" href="{{ include.post.url | relative_url }}" data-date="{{ include.post.date | date: '%Y-%m-%d' }}" data-tags="{{ include.post.tags | jsonify | escape }}"{% if include.post.pinned %} data-pinned="true"{% endif %}{% if is_rough %} hidden{% endif %}>
+<a class="card" href="{{ include.post.url | relative_url }}" data-date="{{ include.post.date | date: '%Y-%m-%d' }}" data-tags="{{ include.post.tags | jsonify | escape }}"{% if include.post.pinned %} data-pinned="true"{% endif %}{% if is_rough %} hidden{% endif %}{% if embed != "" %} data-embed="{{ embed | escape }}" data-title="{{ p.title | escape }}"{% endif %}>
   <div class="thumb" style="--h:{{ hue }}">{% if thumb != "" %}<img src="{{ thumb }}" alt="" loading="lazy">{% endif %}</div>
   <div class="info">
     <h3>{{ include.post.title }}</h3>
