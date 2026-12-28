@@ -51,6 +51,10 @@ Give a post the tag `rough-cuts` and it stays off the main page. It only appears
 
 **Rough cuts are public.** Anyone can open them, they appear in the RSS feed, and the post file is visible in your public repository. Everything on a site like this is public. Do not use it for anything private. You can rename the tag or its label in `_config.yml`.
 
+## Watching videos
+
+On the home page, clicking a video plays it in a pop-up window over the page, so visitors keep their place and their selected tag. The pop-up closes with the X, the Esc key or a click outside it, and it has an "Open page" link to that video's own page. Set `home.popup_player: false` in `_config.yml` to open each video's page instead. Posts with no video set open their page as usual. A video's own page ends with a "More like this" list of other videos that share any of its tags.
+
 ## Email list
 
 1. Pick an email service that gives you an embeddable signup form. Before you commit to one, check its free subscriber limit and confirm it lets you export your subscribers as a CSV file.

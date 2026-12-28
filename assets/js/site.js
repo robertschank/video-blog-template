@@ -148,6 +148,59 @@
     box.appendChild(frame);
   });
 
+  /* ---------- Pop-up player on the home page ---------- */
+  var modal = null, lastFocus = null;
+  function closeModal() {
+    if (!modal) return;
+    document.removeEventListener("keydown", modalKeys, true);
+    modal.parentNode.removeChild(modal);
+    modal = null;
+    document.documentElement.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function modalKeys(e) {
+    if (e.key === "Escape") { e.preventDefault(); closeModal(); return; }
+    if (e.key !== "Tab" || !modal) return;
+    var items = modal.querySelectorAll("button, a[href]");
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  function openModal(card) {
+    closeModal();
+    lastFocus = card;
+    var title = card.getAttribute("data-title") || "Video";
+    modal = document.createElement("div");
+    modal.className = "modal";
+    modal.innerHTML =
+      '<div class="modal-panel" role="dialog" aria-modal="true" aria-label="">' +
+      '<button type="button" class="modal-close" aria-label="Close video">&times;</button>' +
+      '<div class="modal-frame"></div>' +
+      '<div class="modal-bar"><span class="modal-title"></span><a class="modal-link">Open page</a></div></div>';
+    var panel = modal.firstChild;
+    panel.setAttribute("aria-label", title);
+    modal.querySelector(".modal-title").textContent = title;
+    modal.querySelector(".modal-link").href = card.href;
+    var frame = document.createElement("iframe");
+    frame.src = card.getAttribute("data-embed");
+    frame.title = title;
+    frame.allow = "autoplay; fullscreen; picture-in-picture";
+    frame.allowFullscreen = true;
+    modal.querySelector(".modal-frame").appendChild(frame);
+    modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+    modal.querySelector(".modal-close").addEventListener("click", closeModal);
+    document.body.appendChild(modal);
+    document.documentElement.style.overflow = "hidden";
+    document.addEventListener("keydown", modalKeys, true);
+    modal.querySelector(".modal-close").focus();
+  }
+  document.addEventListener("click", function (e) {
+    var card = e.target.closest ? e.target.closest("a.card[data-embed]") : null;
+    if (!card || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openModal(card);
+  });
+
   /* ---------- Email list: send the signup in the background and thank the visitor on the page ---------- */
   var elForm = document.querySelector("#email-list form");
   if (elForm && window.fetch && window.URLSearchParams && window.FormData) {
