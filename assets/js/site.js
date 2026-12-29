@@ -8,10 +8,11 @@
   allTags.sort(function (x, y) { return x.localeCompare(y); });
   function tagColor(text) {
     var i = allTags.indexOf(text);
-    return String(i < 0 ? 0 : i % 7);
+    return i < 0 ? null : String(i % 7);
   }
-  Array.prototype.forEach.call(document.querySelectorAll(".tag-link"), function (a) {
-    a.setAttribute("data-c", tagColor(a.textContent.trim()));
+  Array.prototype.forEach.call(document.querySelectorAll(".tag-link, .chip"), function (a) {
+    var c = tagColor(a.textContent.trim());
+    if (c !== null) a.setAttribute("data-c", c);
   });
 
   /* "show email" buttons: the address is put together only when someone clicks. */
@@ -50,7 +51,6 @@
         date: el.getAttribute("data-date") || "",
         pinned: el.getAttribute("data-pinned") === "true",
         pin: el.querySelector(".pin"),
-        metaTags: el.querySelector(".meta-tags"),
         rough: tags.indexOf(ROUGH) >= 0
       };
     });
@@ -114,7 +114,6 @@
         p.el.hidden = false;
         grid.appendChild(p.el);
         if (p.pin) p.pin.hidden = !!sel;
-        if (p.metaTags) p.metaTags.hidden = !!sel;
       });
 
       grid.className = "grid" + (sel ? " list" : "");

@@ -4,7 +4,7 @@
 {%- assign thumb = thumb | strip -%}
 {%- assign p = include.post -%}
 {%- assign embed = "" -%}
-{%- if site.home.popup_player != false -%}
+{%- if site.home.popup_player != false and include.nopopup != true -%}
   {%- if p.youtube_id -%}{%- assign embed = "https://www.youtube-nocookie.com/embed/" | append: p.youtube_id | append: "?autoplay=1&rel=0" -%}
   {%- elsif p.vimeo_id -%}{%- assign embed = "https://player.vimeo.com/video/" | append: p.vimeo_id | append: "?autoplay=1" -%}
   {%- endif -%}
@@ -14,6 +14,9 @@
   <div class="thumb" style="--h:{{ hue }}">{% if thumb != "" %}<img src="{{ thumb }}" alt="" loading="lazy">{% endif %}</div>
   <div class="info">
     <h3>{{ include.post.title }}</h3>
-    <div class="meta">{% if include.post.pinned %}<span class="pin">Pinned</span>{% endif %}<time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%b %-d, %Y" }}</time>{% if include.post.tags.size > 0 %}<span class="meta-tags">, {{ include.post.tags | join: ", " }}</span>{% endif %}</div>
+    <div class="meta">{% if include.post.pinned %}<span class="pin">Pinned</span>{% endif %}<time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%b %-d, %Y" }}</time></div>
+    {%- if include.post.tags.size > 0 %}
+    <div class="chips">{% for t in include.post.tags %}<span class="chip{% if t == include.rough %} rough{% endif %}">{{ t }}</span>{% endfor %}</div>
+    {%- endif %}
   </div>
 </a>
