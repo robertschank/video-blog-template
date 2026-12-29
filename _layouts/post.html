@@ -34,13 +34,13 @@ layout: default
     {%- assign keys = keys | sort | reverse %}
   <section class="more">
     <h3>More like this</h3>
-    <ul>
+    <div class="grid list">
       {%- for key in keys limit: 8 -%}
         {%- assign idx = key | split: "|" | last | plus: 0 -%}
         {%- assign p = site.posts[idx] %}
-      <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="meta">{{ p.date | date: "%b %-d, %Y" }}</span></li>
+      {% include card.html post=p rough=rough nopopup=true %}
       {%- endfor %}
-    </ul>
+    </div>
   </section>
   {%- endif %}
 </article>
