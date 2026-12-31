@@ -163,6 +163,7 @@ defaults:
 
 exclude:
   - README.md
+  - assets/thumbnails/README.md
   - LICENSE
   - Gemfile
   - Gemfile.lock
